@@ -2,4 +2,3 @@ fastapi
 httpx
 python-multipart
 uvicorn
-pytest

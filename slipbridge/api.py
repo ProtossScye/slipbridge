@@ -1,10 +1,11 @@
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from . import stake
 from .store import Store, StoreError
+from .testpage import PAGE
 
 MAX_BYTES = 4 * 1024 * 1024
 app = FastAPI(title="Slipbridge", version="0.2")
@@ -31,6 +32,11 @@ def store(cred: HTTPAuthorizationCredentials = Depends(bearer), client=Depends(h
 @app.exception_handler(httpx.HTTPError)
 def upstream_error(request: Request, exc: Exception):
     return JSONResponse({"detail": "database unavailable, try again"}, status_code=502)
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def test_page():
+    return PAGE
 
 
 @app.get("/health")

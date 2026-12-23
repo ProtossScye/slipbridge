@@ -6,7 +6,7 @@ Imports bet history into one format. First source: Stake's bet archive (JSON).
 Needs Python 3.11+. Database and accounts are in the Supabase project "Slipbridge"
 (tables and access rules: `supabase/migrations/`).
 
-    pip install -r requirements.txt
+    pip install -r requirements-dev.txt
     uvicorn slipbridge.api:app
 
 Every request needs a Supabase sign-in token: `Authorization: Bearer TOKEN`.
