@@ -10,7 +10,7 @@ pre{white-space:pre-wrap;background:#8882;padding:.8rem}</style>
 <input id="email" type="email" placeholder="Email" autocomplete="email">
 <input id="password" type="password" placeholder="New Slipbridge password (not your Stake one)">
 <button id="signup">Create account</button><button id="signin">Sign in</button>
-<input id="file" type="file" accept=".json,application/json"><button id="upload">Upload Stake archive</button>
+<input id="file" type="file"><button id="upload">Upload Stake archive</button>
 <pre id="out">Create an account, confirm the email, then sign in.</pre>
 <script>
 const URL_="__URL__", KEY="__KEY__", $=id=>document.getElementById(id);
